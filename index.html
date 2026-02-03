@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      color: #ff1493;
+      font-size: 2.3rem;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yesBtn {
+      background-color: #ff1493;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ddd;
+      color: #555;
+      position: absolute;
+      animation: dance 0.6s infinite alternate;
+    }
+
+    @keyframes dance {
+      from { transform: rotate(-6deg); }
+      to { transform: rotate(6deg); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Will you be my Valentine, Anchii? 💘</h1>
+    <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+    <button id="noBtn">No 🙄</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", moveButton);
+
+    function moveButton() {
+      noBtn.style.left = Math.random() * 80 + "vw";
+      noBtn.style.top = Math.random() * 80 + "vh";
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          background:#ff69b4;
+          color:white;
+          font-family:'Comic Sans MS';
+          text-align:center;
+        ">
+          <h1>YAYYY 💖💖💖</h1>
+          <p>You just made my heart extremely happy 🥹💘</p>
+          <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="250">
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
